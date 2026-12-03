@@ -79,11 +79,12 @@ const PanoramaViewer = ({ image, hotspots, onHotspotClick, openHotspotId }) => {
 
     useEffect(() => {
         const scene = sceneRef.current
-
+        let cancelled = false
         const geometry = new SphereGeometry(500, 60, 40);
         geometry.scale(-1, 1, 1)
 
         const texture = new TextureLoader().load(image, () => {
+            if (cancelled) return
             setLoadedImage(image)
         })
         texture.colorSpace = SRGBColorSpace
@@ -98,6 +99,8 @@ const PanoramaViewer = ({ image, hotspots, onHotspotClick, openHotspotId }) => {
             texture.dispose()
             material.dispose()
             scene.remove(mesh)
+            cancelled = true
+
 
         };
     }, [image]);
