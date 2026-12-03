@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import {
+    useEffect, useRef, useState
+} from "react";
 import { Scene, Color, PerspectiveCamera, WebGLRenderer, SphereGeometry, MeshBasicMaterial, SRGBColorSpace, Mesh, TextureLoader, SpriteMaterial, Sprite, Raycaster, Vector2 } from "three"
 import { OrbitControls } from "three/addons/controls/OrbitControls.js"
 import { MathUtils, Vector3 } from "three"
@@ -15,6 +17,9 @@ function yawPitchToPoint(yaw, pitch, radius = 400) {
 const PanoramaViewer = ({ image, hotspots, onHotspotClick, openHotspotId }) => {
 
     const containerRef = useRef(null)
+
+    const [loadedImage, setLoadedImage] = useState(null)
+    const isLoading = image !== loadedImage
     const sceneRef = useRef(null)
     const cameraRef = useRef(null)
     const rendererRef = useRef(null)
@@ -79,6 +84,7 @@ const PanoramaViewer = ({ image, hotspots, onHotspotClick, openHotspotId }) => {
         geometry.scale(-1, 1, 1)
 
         const texture = new TextureLoader().load(image, () => {
+            setLoadedImage(image)
         })
         texture.colorSpace = SRGBColorSpace
 
@@ -167,6 +173,7 @@ const PanoramaViewer = ({ image, hotspots, onHotspotClick, openHotspotId }) => {
 
     return (
         <div className="panorama-viewer" ref={containerRef}>
+            {isLoading && <p className="viewer-loading">Loading…</p>}
         </div >
     );
 };

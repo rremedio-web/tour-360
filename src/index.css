@@ -80,6 +80,23 @@ button {
   display: block;
 }
 
+/* "Loading…" while a room's photo downloads, centred over the 3D view.
+   Absolute, so it doesn't push the canvas down; pointer-events: none,
+   so a drag that starts on it still reaches the canvas. */
+.panorama-viewer .viewer-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 14px;
+  pointer-events: none;
+}
+
 /* Header: the room name */
 #root > h1 {
   grid-row: 1;
